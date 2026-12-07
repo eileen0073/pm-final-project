@@ -1,21 +1,13 @@
 # Problem Hook & Value Proposition (Module 1)
 
-> **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md`, part of your submission.
-> Do the lab in the **Module 1 · Lab 2 Guide** (linked from the Module 1 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **Problem, Value & Hypothesis** slide of your Module 6 final deck. (Your Module 1 · Lab 1 discovery map lands in `strategic-map.md`.)
-> If we do nothing for 12 months, the company will…
-> The user is currently forced to…
-> We must solve [business risk] by addressing [user pain]…
-> For **[who]**, we will **[value]** because **[urgent why]**.
-
 ## Responses
-- **Chosen path (StreamLine, RouteLogic or your own):** _(not filled in)_
-- **Strategic crisis: if the company does nothing for 12 months, what happens to its market position?:** _(not filled in)_
-- **Moment of misery: what is the user doing outside the product because it is not serving them?:** _(not filled in)_
-- **Problem hook: the business risk and user pain in one urgent sentence:** _(not filled in)_
-- **Value proposition: the new value of your initiative, and why it is urgent to launch now:** _(not filled in)_
+- **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic
+- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** If we do nothing for 12 months, we will likely lose enterprise accounts to leaner rivals, starting with our largest account, which is already trialing a competitor. Usage among frontline coordinators, already declining sharply, will keep falling. The complexity that was meant to make us the most powerful platform will keep slowing down the very operations it was built to speed up.
+- **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** The user is currently forced to work outside RouteLogic for time-sensitive coordination because the extra layers turn a simple job into a struggle. They likely handle urgent coordination in spreadsheets or other tools instead or switch to a leaner competitor, as our largest account is already trialing.
+- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** We must stop enterprise accounts from leaving for leaner rivals by removing the administrative burden that slows frontline coordinators' most time-sensitive work.
+- **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** For frontline coordinators who handle real-time fleet coordination, we will make the core daily work fast and simple again, keeping enterprise features available but out of their way. It's urgent because enterprise accounts are already turning to leaner rivals, starting with our largest. Velocity restores RouteLogic's promise of speed so it can prove it's still the fastest tool on the market.
 
 ## Cold-read your own hook
-- **Is the business risk high enough to justify a new initiative?:** _(not filled in)_
-- **Is the moment of misery a systemic problem or an edge case?:** _(not filled in)_
-- **Does the value proposition remove the obstacle you identified?:** _(not filled in)_
+- **Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:** Yes, it's a high-stakes threat. Enterprise accounts are moving toward leaner rivals, our largest account is trialing a competitor, and the board is worried the product's complexity is hurting the operations it was meant to speed up. That justifies a new initiative.
+- **Is the moment of misery a systemic problem or just an edge case?:** It's systemic. The brief says the extra layers make a simple job a struggle for the 95% who rely on RouteLogic daily, and usage among frontline coordinators is declining sharply. This affects the main group of users, not a few edge cases.
+- **Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:** Partly. It targets the right obstacle: extra layers slowing down core, time-sensitive work. But "fast and simple" is still broad. To make it specific, we need to know which daily tasks frontline coordinators struggle with most.
