@@ -1,33 +1,28 @@
 # Hypothesis & Success Metrics (Module 3)
 
-> **Module 3 · ★ Deliverable 3.** Repo file `03-analytics/hypothesis-and-metrics.md`, part of your submission.
-> Do the lab in the **Module 3 · Lab Guide** (linked from the Module 3 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It feeds the **Problem, Value & Hypothesis** slide of your Module 6 final deck.
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
-
 ## Pre-work · Hypothesis check
-- **Role: who you are solving for (from Module 2):** _(not filled in)_
-- **Goal: what this user is ultimately trying to achieve:** _(not filled in)_
-- **Friction / moment of misery: the specific pain blocking their goal:** _(not filled in)_
-- **Current workaround: the external tool or manual process they rely on (Module 2):** _(not filled in)_
-- **Problem hook: your one-sentence framing of the business crisis (Module 1):** _(not filled in)_
-- **Value proposition: the outcome your initiative promised to deliver (Module 1):** _(not filled in)_
+- **Role , who you are solving for (from M2):** A delivery driver who completes and records many stops a day.
+- **Goal , what this user is ultimately trying to achieve:** Finish each stop quickly without fighting the app.
+- **Friction / moment of misery , the specific pain blocking their goal:** Marking one stop delivered takes 3 taps across 3 screens, "in the rain, at a doorstep, with a package in one hand." The "Start Route" button one driver uses 30 times a day is buried under features he's never touched.
+- **Current workaround , the external tool or manual process they rely on (M2):** Drivers text their dispatcher instead of marking stops in the app. They keep paper manifests or screenshot their route as a backup, call the office to read out stops when the app crashes, and override route optimization when it sends them down closed roads.
+- **Problem Hook , your one-sentence framing of the business crisis (M1):** We must stop enterprise accounts from leaving for leaner rivals by removing the clutter that slows frontline drivers' most frequent, time-sensitive tasks.
+- **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline drivers who complete stops all day, we will make the core daily work fast and simple again, keeping enterprise features available but out of their way. It's urgent because enterprise accounts are already turning to leaner rivals, starting with our largest. Velocity restores RouteLogic's promise of speed so it can prove it's still the fastest tool on the market.
 
 ## Read your data snapshots
-- **Funnel data: does it confirm your Module 2 friction point?:** _(not filled in)_
-- **Retention patterns: do they match the workaround your persona used?:** _(not filled in)_
-- **LTV gap and content mix: do they confirm the moment of misery your persona described?:** _(not filled in)_
-- **Tool adoption: does low adoption confirm your persona is burdened by tools they do not use?:** _(not filled in)_
-- **Workflow data: does it match the manual process you documented in Module 2?:** _(not filled in)_
-- **CSAT heatmap: which cell maps most directly to your persona's friction?:** _(not filled in)_
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** _(not filled in)_
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** _(not filled in)_
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** _(not filled in)_
+- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** Partly. Drivers concentrate on three core features (Live Dispatch Board 88%, Route Optimizer 72%, Compliance Checklist 64%) and barely touch the rest (Financial Reporting 3%, AI ETAs 11%, Shift Scheduling 15%). That fits the qualitative finding that 'Start Route' is buried under features drivers have never touched. But low adoption only shows these features go unused, not that they get in the way; the 'burden' evidence still comes from the interviews. The 42% coordinator scheduling gap doesn't match my M2 moment of misery, which is about drivers needing 3 taps to mark a stop delivered. It's a coordinator issue, and drivers use scheduling even less (15%).
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** Not directly. This data measures coordinators, but my persona is the driver, whose workaround is texting the dispatcher, keeping paper manifests and screenshotting routes. The drop-offs and time gaps show the coordinator workflow is slow (compliance checks take 14.6 minutes against a 3-minute benchmark, and route assignment takes twice the benchmark), but they don't explain why drivers avoid the app. Driver-specific data, like time to mark a stop delivered, would be needed to confirm my M2 workaround.
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** The closest cell to my persona's friction is Drivers × Compliance (2.8, rated Weak). The heatmap doesn't measure my specific M2 friction, the 3 taps to mark a stop delivered; that evidence comes from the interviews and bug reports. Drivers rate Core Dispatch 4.3 (Strong), so the data adds nuance rather than confirming it. The urgency of my Problem Hook is supported: accounts citing complexity as a churn reason rose from 1 of 8 two years ago to 4 of 5 now, and coordinator NPS dropped from +18, which the data labels a 30-point collapse.
 
 ## Step 3 · Craft your hypothesis
-- **Qualitative evidence (Module 2): the specific friction for your persona:** _(not filled in)_
-- **Quantitative evidence (Module 3): the metric or data point that confirms the pain, with the number:** _(not filled in)_
-- **Persona: role, goal and the friction you confirmed:** _(not filled in)_
-- **Problem you are solving: one sentence on the friction this initiative removes:** _(not filled in)_
-- **Strategic outcome: the behavior change you expect, and how it maps to retention, revenue or churn:** _(not filled in)_
-- **Primary success metric: the leading indicator that tells you the gap is closing:** _(not filled in)_
-- **Guardrail metric: the metric that must not drop:** _(not filled in)_
-- **Decision window: how much time or data before you scale, pivot or kill:** _(not filled in)_
-- **Your full hypothesis sentence: name the metric, the persona and the outcome:** _(not filled in)_
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." (Diego, driver, UXR-01)
+- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** Drivers concentrate on three core features (Live Dispatch Board 88%, Route Optimizer 72%, Compliance Checklist 64%) while the rest go largely unused (Financial Reporting 3%, AI Predictive ETAs 11%, Shift Scheduling 15%). Accounts citing complexity as a churn reason rose from 1 of 8 to 4 of 5.
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** A delivery driver who completes and records many stops a day. Goal: finish each stop quickly without fighting the app. Confirmed friction: the core actions they use all day are buried under features most drivers don't use.
+- **Problem you are solving , one sentence describing the specific friction this initiative removes:** Drivers have to dig past features most of them never use to reach the actions they need all day, like Start Route and Mark Delivered.
+- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** Drivers complete core actions in RouteLogic instead of texting dispatchers or keeping paper backups. Since 4 of 5 churning accounts cite complexity, a simpler daily experience should reduce complexity-driven churn and protect renewals.
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Share of stops marked delivered in the app, rather than by text or phone.
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Manager CSAT for Reporting must not drop below its current 4.5, so hiding features from drivers doesn't hurt the enterprise users who rely on them.
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** Pilot with drivers at a small group of accounts for 4 weeks. Scale if in-app delivery marking rises and manager Reporting CSAT holds at 4.5. Iterate if it rises only slightly. Kill if it doesn't move or the guardrail drops.
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** Based on driver interviews ('I tap through three screens… I've started just texting my dispatcher instead') and adoption data showing drivers concentrate on three core features while the rest go largely unused (3–15%), I believe that giving frontline drivers one-tap access to Start Route and Mark Delivered, with rarely used features moved out of their way, will result in drivers completing deliveries in RouteLogic instead of by text or phone, as measured by a 25% increase in the share of stops marked delivered in the app. I will protect manager Reporting CSAT (currently 4.5) and will make a go/no-go decision after a 4-week pilot.
