@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>One-Tap Mark Delivered</title>
-<meta name="claude:search" content="Clickable phone prototype for RouteLogic Velocity. A delivery driver starts a route, sees the current stop, and marks it delivered with one large button. A simulated dispatch board updates beside the phone, and test buttons show a lost signal, a missing address and an empty route.">
+<meta name="claude:search" content="Clickable phone prototype for RouteLogic Velocity. A delivery driver starts a route, sees the current stop, and marks it delivered with one large button, or skips it for now. A simulated dispatch board updates beside the phone, and test buttons show a lost signal, a missing address and an empty route.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <style>
@@ -36,6 +36,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .big.wait:disabled{background:#141517}
 .big.off:disabled{background:#ececef;color:#3d4046}
 .next{width:100%;min-height:72px;border:3px solid #141517;border-radius:18px;background:#fff;color:#141517;font-size:22px;font-weight:700}
+.skip{width:100%;min-height:56px;border:0;border-radius:12px;background:none;color:#141517;font-size:20px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .done{margin:0;text-align:center;font-size:24px;font-weight:700;padding:18px 0}
 .side h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
 .side section+section{margin-top:32px}
@@ -84,13 +85,14 @@ const fresh = (test) => ({
     ...s,
     address: test === 'address' && i === 0 ? '' : s.address,
     status: 'pending', // pending | sending | failed | delivered
+    skips: 0,
     time: ''
   }))
 });
 
-// Opens the first undelivered stop
+// Opens the next undelivered stop; skipped stops come back at the end of the route
 const openNext = (s) => {
-  const next = s.stops.find((x) => x.status !== 'delivered');
+  const next = s.stops.filter((x) => x.status !== 'delivered').sort((a, b) => a.skips - b.skips || a.id - b.id)[0];
   return next ? { ...s, screen: 'stop', current: next.id, shownAt: Date.now(), taps: 0 } : s;
 };
 const patch = (s, id, change) => ({ ...s, stops: s.stops.map((x) => (x.id === id ? { ...x, ...change } : x)) });
@@ -110,7 +112,7 @@ function Start({ stops, onStart }) {
   </div>`;
 }
 
-function Stop({ stop, total, allDone, onMark, onNext }) {
+function Stop({ stop, total, allDone, canSkip, onMark, onNext, onSkip }) {
   const done = stop.status === 'delivered';
   const sending = stop.status === 'sending';
   return html`<div className="app">
@@ -121,6 +123,7 @@ function Stop({ stop, total, allDone, onMark, onNext }) {
       <div aria-live="polite">
         <span className=${'status' + (done ? ' ok' : '')}>${done ? 'Delivered at ' + stop.time : 'Pending'}</span>
         ${done && html`<p className="note">Dispatch board updated</p>`}
+        ${stop.status === 'pending' && stop.skips > 0 && html`<p className="note">Skipped earlier</p>`}
         ${stop.status === 'failed' && html`<p className="note err">Not sent. Tap to try again.</p>`}
       </div>
     </div>
@@ -128,6 +131,7 @@ function Stop({ stop, total, allDone, onMark, onNext }) {
       ${done && (allDone
         ? html`<p className="done">Route complete</p>`
         : html`<button className="next" onClick=${onNext}>Next stop</button>`)}
+      ${canSkip && html`<button className="skip" onClick=${onSkip}>Skip for now</button>`}
       <button className=${'big' + (sending ? ' wait' : '')} disabled=${done || sending} onClick=${onMark}>
         ${done ? '✓ Delivered' : sending ? 'Sending…' : 'Mark Delivered'}
       </button>
@@ -159,11 +163,19 @@ function App() {
     }), 350);
   };
 
+  const left = s.stops.filter((x) => x.status !== 'delivered').length;
+  const canSkip = !!stop && left > 1 && (stop.status === 'pending' || stop.status === 'failed');
+  // The skipped stop stays Pending
+  const skip = () => setS((p) => {
+    const x = p.stops.find((y) => y.id === p.current);
+    return x.id !== stop.id || x.status === 'sending' || x.status === 'delivered' ? p : openNext(patch(p, x.id, { status: 'pending', skips: x.skips + 1 }));
+  });
+
   return html`<main className="page">
     <div className="phone">
       ${s.screen === 'start'
         ? html`<${Start} stops=${s.stops} onStart=${() => setS(openNext)} />`
-        : html`<${Stop} stop=${stop} total=${s.stops.length} allDone=${allDone} onMark=${mark} onNext=${() => setS(openNext)} />`}
+        : html`<${Stop} stop=${stop} total=${s.stops.length} allDone=${allDone} canSkip=${canSkip} onSkip=${skip} onMark=${mark} onNext=${() => setS(openNext)} />`}
     </div>
     <aside className="side">
       <section>
