@@ -1,17 +1,20 @@
 # PRD & Prototype Sprint (Module 4)
 
-> **Module 4 · Lab 2.** Repo file `04-roadmap/prd-and-prototype.md`, part of your submission.
-> Do the lab in the **Module 4 · Lab 2 Guide** (linked from the Module 4 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It deepens the top feature from your `roadmap-prd-prototype.md`.
-
 ## Pick & scope with MoSCoW
-- **The "Now" feature you are scoping (name and one-line core description):** _(not filled in)_
-- **Your finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What you demoted from Must to Should or Won't, and why:** _(not filled in)_
+- **The “Now” feature I’m scoping (name + one-line core description):** One-Tap Mark Delivered: a single large button on the driver's current stop screen that marks the stop delivered in one tap, replacing today's 3 taps across 3 screens.
+- **My finalized Must-Haves (after overriding the AI):** 1. One-tap action: a single tap marks the stop delivered, with no extra screens. The button itself changes to "Delivered."
+2. Current stop shown first: the driver doesn't have to search for the right stop before tapping.
+3. Large, thumb-reachable button: works one-handed, in the rain, while holding a package.
+4. Dispatcher sees the update: the stop's status changes on the dispatch board, so no text is needed.
+- **What I demoted from Must → Should/Won’t, and why:** I moved the separate "Delivered" confirmation from Must to Should. Drivers can still mark a stop delivered in one tap without it, and the button changing to "Delivered" is enough feedback for the pilot. With 2 engineers and 4 weeks, I'd rather spend the time making the tap and the dispatcher update reliable. I kept the other four because removing any one would bring back extra taps, two-handed use, or texting the dispatcher.
 
 ## Generate your Simplified PRD
-- **One thing your PRD makes explicit that a vague brief would have missed:** _(not filled in)_
+- **One thing my PRD makes explicit that a vague brief would have missed:** What happens when the update fails: the stop stays "Pending" and the driver is told to try again. A vague brief would only say "make it one tap" and miss that a false "Delivered" would send drivers back to texting their dispatcher.
 
 ## Prompt-to-prototype sprint
-- **Where the prototype revealed a gap in your PRD logic (what you updated):** _(not filled in)_
-- **Your prototype, as a link or a screenshot:** _(not filled in)_
+- **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** The prototype showed that a driver could get stuck. My PRD said that if the customer isn't home, the stop stays "Pending", but "Next stop" only appeared after a delivery. So the driver had no way to move on without falsely marking the stop delivered. The same thing happened when there was no signal.
+
+I updated the PRD so drivers can tap "Skip for now" on a pending stop. The stop stays "Pending", the next one opens, and skipped stops come back at the end of the route.
+
+I also added a short "Sending…" state between the tap and "Delivered", because the PRD only defined "Pending" and "Delivered".
+- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** https://github.com/eileen0073/pm-final-project/blob/main/04-roadmap/one-tap-mark-delivered.png
