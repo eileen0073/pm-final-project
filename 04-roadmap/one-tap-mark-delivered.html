@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One-Tap Mark Delivered</title>
+<meta name="claude:search" content="Clickable phone prototype for RouteLogic Velocity. A delivery driver starts a route, sees the current stop, and marks it delivered with one large button. A simulated dispatch board updates beside the phone, and test buttons show a lost signal, a missing address and an empty route.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4e5e8,#141517);--ink:light-dark(#141517,#f1f1f2);--soft:light-dark(#4b4e55,#b3b6bd);--line:light-dark(#b9bcc3,#44474f);--panel:light-dark(#fff,#202226);--ok:light-dark(#0b5d3b,#7fdcae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #2b6cff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.page{display:grid;grid-template-columns:390px minmax(0,400px);gap:56px;justify-content:center;align-items:center;min-height:100vh;padding:24px}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #0c0d0f,0 24px 50px #0005}
+.app{height:100%;display:flex;flex-direction:column;background:#fff;color:#141517;color-scheme:light}
+.top{background:#ff7a2e;padding:44px 24px 28px}
+.top p{margin:0;font-size:20px;font-weight:600}
+.top h1,.top h2{margin:6px 0 0;font-size:44px;line-height:1.05;letter-spacing:-.03em}
+.mid{padding:28px 24px;flex:1}
+.mid p{margin:0}
+.who{font-size:22px;font-weight:500}
+.addr{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:6px 0 24px!important}
+.lab{font-size:17px;color:#4b4e55}
+.status{display:inline-block;font-size:20px;font-weight:600;padding:6px 14px;border-radius:6px;background:#ececef}
+.status.ok{background:#d8f2e4;color:#0b4a2f}
+.note{margin-top:14px!important;font-size:18px}
+.note.err{color:#8c1410;font-weight:600}
+.act{padding:0 20px 28px;display:grid;gap:14px}
+.big{width:100%;min-height:104px;border:0;border-radius:18px;background:#141517;color:#fff;font-size:28px;font-weight:700}
+.big:active:not(:disabled){background:#000;transform:scale(.985)}
+.big:disabled{cursor:default;background:#0b5d3b;color:#fff;opacity:1}
+.big.wait:disabled{background:#141517}
+.big.off:disabled{background:#ececef;color:#3d4046}
+.next{width:100%;min-height:72px;border:3px solid #141517;border-radius:18px;background:#fff;color:#141517;font-size:22px;font-weight:700}
+.done{margin:0;text-align:center;font-size:24px;font-weight:700;padding:18px 0}
+.side h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.side section+section{margin-top:32px}
+.side p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.board{list-style:none;margin:0;padding:4px 16px;background:var(--panel);border-radius:10px}
+.board li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.board li:first-child{border:0}
+.board b{font-weight:500;color:var(--soft);white-space:nowrap}
+.board b.ok{color:var(--ok);font-weight:700}
+.tests{display:flex;flex-wrap:wrap;gap:8px}
+.tests button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px}
+.tests button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.load{padding:40px 24px}
+@media(max-width:860px){.page{display:block;padding:0}.phone{width:100%;height:100vh;height:100svh;min-height:600px;border-radius:0;box-shadow:none}.side{padding:32px 20px 48px}}
+@media(max-height:700px) and (max-width:860px){.top{padding:24px}.top h1,.top h2{font-size:34px}.mid{padding:18px 24px}.addr{font-size:28px;margin-bottom:14px!important}}
+</style>
+</head>
+<body>
+<div id="root"><p class="load">Loading the prototype…</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const html = htm.bind(React.createElement);
+const { useState } = React;
+
+// Hard-coded sample route (no external APIs)
+const STOPS = [
+  { id: 1, name: 'Maya Lindqvist', address: '14 Alder Court' },
+  { id: 2, name: 'Harbor Street Pharmacy', address: '208 Harbor Street' },
+  { id: 3, name: 'Tomas Reyes', address: '71 Kiln Lane, Unit 3' },
+  { id: 4, name: 'Oakfield Dental', address: '960 Oakfield Road' },
+  { id: 5, name: 'Priya Nair', address: '5 Mill Terrace' }
+];
+
+const fresh = (test) => ({
+  run: Date.now() + Math.random(),
+  test,
+  screen: 'start',
+  current: null,
+  shownAt: 0,
+  taps: 0,
+  last: null,
+  stops: (test === 'empty' ? [] : STOPS).map((s, i) => ({
+    ...s,
+    address: test === 'address' && i === 0 ? '' : s.address,
+    status: 'pending', // pending | sending | failed | delivered
+    time: ''
+  }))
+});
+
+// Opens the first undelivered stop
+const openNext = (s) => {
+  const next = s.stops.find((x) => x.status !== 'delivered');
+  return next ? { ...s, screen: 'stop', current: next.id, shownAt: Date.now(), taps: 0 } : s;
+};
+const patch = (s, id, change) => ({ ...s, stops: s.stops.map((x) => (x.id === id ? { ...x, ...change } : x)) });
+
+function Start({ stops, onStart }) {
+  const first = stops.find((x) => x.status !== 'delivered');
+  return html`<div className="app">
+    <div className="top"><p>RouteLogic</p><h1>Riverside AM</h1></div>
+    <div className="mid">
+      ${first ? html`
+        <p className="who">${stops.length} stops</p>
+        <p className="lab" style=${{ marginTop: 28 }}>First up, stop ${first.id}</p>
+        <p className="addr">${first.address || 'Address missing. Contact dispatch.'}</p>`
+      : html`<p className="addr">No stops assigned</p>`}
+    </div>
+    <div className="act"><button className=${'big' + (first ? '' : ' off')} disabled=${!first} onClick=${onStart}>Start Route</button></div>
+  </div>`;
+}
+
+function Stop({ stop, total, allDone, onMark, onNext }) {
+  const done = stop.status === 'delivered';
+  const sending = stop.status === 'sending';
+  return html`<div className="app">
+    <div className="top"><p>Riverside AM</p><h2>Stop ${stop.id} of ${total}</h2></div>
+    <div className="mid">
+      <p className="who">${stop.name}</p>
+      <p className="addr">${stop.address || 'Address missing. Contact dispatch.'}</p>
+      <div aria-live="polite">
+        <span className=${'status' + (done ? ' ok' : '')}>${done ? 'Delivered at ' + stop.time : 'Pending'}</span>
+        ${done && html`<p className="note">Dispatch board updated</p>`}
+        ${stop.status === 'failed' && html`<p className="note err">Not sent. Tap to try again.</p>`}
+      </div>
+    </div>
+    <div className="act">
+      ${done && (allDone
+        ? html`<p className="done">Route complete</p>`
+        : html`<button className="next" onClick=${onNext}>Next stop</button>`)}
+      <button className=${'big' + (sending ? ' wait' : '')} disabled=${done || sending} onClick=${onMark}>
+        ${done ? '✓ Delivered' : sending ? 'Sending…' : 'Mark Delivered'}
+      </button>
+    </div>
+  </div>`;
+}
+
+const TESTS = [['normal', 'Normal route'], ['address', 'Missing address'], ['empty', 'No stops']];
+
+function App() {
+  const [s, setS] = useState(() => fresh('normal'));
+  const [signal, setSignal] = useState(true);
+  const stop = s.stops.find((x) => x.id === s.current);
+  const allDone = s.stops.every((x) => x.status === 'delivered');
+
+  // Only this tap can mark a stop delivered
+  const mark = () => {
+    const { run } = s;
+    const id = stop.id;
+    const tappedAt = Date.now();
+    const is = (p, ...st) => st.includes(p.stops.find((x) => x.id === id).status);
+    // Count the first tap and ignore the rest
+    setS((p) => (is(p, 'pending', 'failed') ? { ...patch(p, id, { status: 'sending' }), taps: p.taps + 1 } : p));
+    setTimeout(() => setS((p) => {
+      if (p.run !== run || !is(p, 'sending')) return p;
+      if (!signal) return patch(p, id, { status: 'failed' });
+      const time = new Date(tappedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return { ...patch(p, id, { status: 'delivered', time }), last: { id, taps: p.taps, secs: ((tappedAt - p.shownAt) / 1000).toFixed(1) } };
+    }), 350);
+  };
+
+  return html`<main className="page">
+    <div className="phone">
+      ${s.screen === 'start'
+        ? html`<${Start} stops=${s.stops} onStart=${() => setS(openNext)} />`
+        : html`<${Stop} stop=${stop} total=${s.stops.length} allDone=${allDone} onMark=${mark} onNext=${() => setS(openNext)} />`}
+    </div>
+    <aside className="side">
+      <section>
+        <h2>Dispatch board</h2>
+        <p>What the dispatcher sees. Simulated, with a sample route.</p>
+        <ul className="board">
+          ${s.stops.length ? s.stops.map((x) => html`<li key=${x.id}>
+            <span>${x.id}. ${x.name}</span>
+            <b className=${x.status === 'delivered' ? 'ok' : ''}>${x.status === 'delivered' ? 'Delivered ' + x.time : 'Pending'}</b></li>`)
+          : html`<li>No stops assigned</li>`}
+        </ul>
+      </section>
+      <section>
+        <h2>Test it</h2>
+        <p>${s.last ? `Stop ${s.last.id}: ${s.last.taps} ${s.last.taps === 1 ? 'tap' : 'taps'}, ${s.last.secs} seconds from seeing the stop to the last tap.` : 'Mark a stop delivered to see its taps and time.'}</p>
+        <div className="tests">
+          ${TESTS.map(([k, label]) => html`<button key=${k} aria-pressed=${s.test === k} onClick=${() => setS(fresh(k))}>${label}</button>`)}
+          <button aria-pressed=${!signal} onClick=${() => setSignal(!signal)}>${signal ? 'Turn signal off' : 'Signal is off'}</button>
+          <button onClick=${() => { setSignal(true); setS(fresh('normal')); }}>Restart</button>
+        </div>
+      </section>
+    </aside>
+  </main>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
+}
+</script>
+</body>
+</html>
